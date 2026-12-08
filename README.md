@@ -1,5 +1,8 @@
 # Banco de dados de e-commerce — modelagem, otimização e medição
 
+![Estudo técnico com cenário reproduzido em testes](docs/estudo-tecnico.png)
+
+
 **Evolução transacional:** criação idempotente de pedidos, serialização de chamadas concorrentes, rollback com erro propagado e preço unitário congelado. A mesma chave não duplica o pedido nem muda seu valor quando o catálogo é atualizado. [Contrato, testes e limites](docs/pedidos-idempotentes.md).
 
 Modelagem completa de um e-commerce em MySQL 8: EER, DDL, especialização
