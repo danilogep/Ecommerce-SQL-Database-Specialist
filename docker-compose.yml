@@ -24,7 +24,7 @@ services:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
       MYSQL_DATABASE: ecommerce
     ports:
-      - "${MYSQL_PORT:-3306}:3306"
+      - "127.0.0.1:${MYSQL_PORT:-3306}:3306"
     volumes:
       - mysql_data:/var/lib/mysql
       # Os scripts entram um a um, e não a pasta inteira: o MySQL executa TUDO
@@ -39,6 +39,7 @@ services:
       - ./sql_implementation/06_triggers.sql:/docker-entrypoint-initdb.d/06_triggers.sql:ro
       - ./sql_implementation/07_transacoes.sql:/docker-entrypoint-initdb.d/07_transacoes.sql:ro
       - ./sql_implementation/08_perguntas.sql:/docker-entrypoint-initdb.d/08_perguntas.sql:ro
+      - ./sql_implementation/09_pedidos_idempotentes.sql:/docker-entrypoint-initdb.d/09_pedidos_idempotentes.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot"]
       interval: 10s
